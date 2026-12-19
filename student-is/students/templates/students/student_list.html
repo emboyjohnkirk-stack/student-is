@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h2 style="margin:0">Students</h2>
+    <a class="btn" href="{% url 'student-create' %}">+ Register Student</a>
+  </div>
+  <div class="stats" style="margin:12px 0">
+    {% for s in stats %}<span>{{ s.course }}: {{ s.total }}</span>{% endfor %}
+  </div>
+  <form method="get" class="inline" style="margin-bottom:12px">
+    <input name="q" value="{{ query }}" placeholder="Search name, ID, email">
+    <select name="course">
+      <option value="">All courses</option>
+      {% for code,label in courses %}<option value="{{ code }}" {% if code == course %}selected{% endif %}>{{ code }}</option>{% endfor %}
+    </select>
+    <button class="btn" type="submit">Search</button>
+  </form>
+  <table>
+    <tr><th>ID</th><th>Name</th><th>Course</th><th>Year</th><th></th></tr>
+    {% for s in page %}
+    <tr>
+      <td>{{ s.student_id }}</td><td>{{ s.full_name }}</td><td>{{ s.course }}</td><td>{{ s.year_level }}</td>
+      <td><a href="{% url 'student-detail' s.pk %}">View</a> |
+          <a href="{% url 'student-update' s.pk %}">Edit</a> |
+          <a href="{% url 'student-delete' s.pk %}">Delete</a></td>
+    </tr>
+    {% empty %}<tr><td colspan="5">No students found.</td></tr>{% endfor %}
+  </table>
+  <p>
+    {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}&q={{ query }}&course={{ course }}">&laquo; Prev</a>{% endif %}
+    Page {{ page.number }} of {{ page.paginator.num_pages }}
+    {% if page.has_next %}<a href="?page={{ page.next_page_number }}&q={{ query }}&course={{ course }}">Next &raquo;</a>{% endif %}
+  </p>
+</div>
+{% endblock %}

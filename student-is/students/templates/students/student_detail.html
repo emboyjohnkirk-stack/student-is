@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>{{ student.full_name }}</h2>
+  <table>
+    <tr><th>Student ID</th><td>{{ student.student_id }}</td></tr>
+    <tr><th>Email</th><td>{{ student.email }}</td></tr>
+    <tr><th>Course</th><td>{{ student.get_course_display }}</td></tr>
+    <tr><th>Year level</th><td>{{ student.get_year_level_display }}</td></tr>
+    <tr><th>Birth date</th><td>{{ student.birth_date|default:"-" }}</td></tr>
+    <tr><th>Address</th><td>{{ student.address|default:"-" }}</td></tr>
+    <tr><th>Registered</th><td>{{ student.created_at }}</td></tr>
+  </table>
+  <p><a class="btn" href="{% url 'student-update' student.pk %}">Edit</a>
+     <a class="btn danger" href="{% url 'student-delete' student.pk %}">Delete</a>
+     <a class="btn gray" href="{% url 'student-list' %}">Back</a></p>
+</div>
+{% endblock %}

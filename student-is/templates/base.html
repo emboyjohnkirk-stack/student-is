@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Student Information System{% endblock %}</title>
+  <style>
+    body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f4f6f9;color:#1f2937}
+    header{background:#1e3a8a;color:#fff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+    header a{color:#fff;text-decoration:none;margin-left:16px}
+    main{max-width:960px;margin:24px auto;padding:0 16px}
+    .card{background:#fff;border-radius:8px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin-bottom:16px}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:8px 10px;border-bottom:1px solid #e5e7eb;text-align:left}
+    th{background:#eef2ff}
+    .btn{display:inline-block;background:#1e3a8a;color:#fff;border:0;padding:8px 14px;border-radius:6px;text-decoration:none;cursor:pointer;font-size:14px}
+    .btn.danger{background:#b91c1c}.btn.gray{background:#6b7280}
+    input,select{padding:7px;border:1px solid #cbd5e1;border-radius:6px;width:100%;box-sizing:border-box}
+    .inline input,.inline select{width:auto}
+    .msg{padding:10px 14px;border-radius:6px;background:#dcfce7;margin-bottom:12px}
+    .errorlist{color:#b91c1c;margin:4px 0;padding-left:18px}
+    p label{display:block;font-weight:600;margin-bottom:4px}
+    .stats span{display:inline-block;background:#eef2ff;padding:4px 10px;border-radius:12px;margin-right:6px}
+  </style>
+</head>
+<body>
+<header>
+  <strong>Student Information System</strong>
+  <nav>
+    {% if user.is_authenticated %}
+      <a href="{% url 'student-list' %}">Students</a>
+      <a href="{% url 'student-create' %}">Register</a>
+      <a href="{% url 'admin:index' %}">Admin</a>
+      <form method="post" action="{% url 'logout' %}" style="display:inline">{% csrf_token %}
+        <button class="btn gray" type="submit" style="margin-left:16px">Logout ({{ user.username }})</button></form>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>
